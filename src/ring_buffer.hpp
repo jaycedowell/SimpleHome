@@ -24,6 +24,7 @@ public:
     inline size_t size() const { return _size; }
     inline bool empty() const { return _size == 0; }
     inline bool full() const { return _size == N; }
+    inline void clear() { _next = 0; _size = 0; }
     inline const T& operator[](size_t i) const { return _data[(_next + N - _size + i % N) % N]; }
     inline const T& latest() const { return _data[(_next + N - 1) % N]; }
 
